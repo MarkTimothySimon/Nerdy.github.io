@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>∑ Math Imposter</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090e;
+  --s1: #0f1018;
+  --s2: #141620;
+  --s3: #1a1d2e;
+  --border: rgba(148,163,255,0.12);
+  --border-hi: rgba(148,163,255,0.35);
+  --ink: #dde1f5;
+  --muted: #52566e;
+  --dim: #2e3147;
+  --violet: #a5b4fc;
+  --violet-glow: rgba(165,180,252,0.15);
+  --green: #6ee7b7;
+  --green-glow: rgba(110,231,183,0.12);
+  --red: #fca5a5;
+  --red-glow: rgba(252,165,165,0.12);
+  --amber: #fcd34d;
+  --mono: 'DM Mono', monospace;
+  --display: 'Fraunces', serif;
+  --body: 'DM Sans', sans-serif;
+  --r: 6px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); min-height: 100vh; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(rgba(148,163,255,0.055) 1px, transparent 1px);
+  background-size: 28px 28px; pointer-events: none; z-index: 0;
+}
+#floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.floater {
+  position: absolute; font-family: var(--mono);
+  color: rgba(165,180,252,0.04); font-size: clamp(0.8rem,2vw,1.5rem);
+  animation: rise linear infinite; user-select: none;
+}
+@keyframes rise {
+  0%   { transform: translateY(105vh) rotate(0deg);   opacity: 0; }
+  6%   { opacity: 1; } 94% { opacity: 1; }
+  100% { transform: translateY(-8vh)  rotate(180deg); opacity: 0; }
+}
+#app {
+  position: relative; z-index: 1;
+  max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 5rem;
+}
+
+/* HEADER */
+.hdr { text-align: center; margin-bottom: 2.5rem; padding-top: 0.5rem; }
+.hdr-eye { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 5px; color: var(--violet); text-transform: uppercase; opacity: 0.7; margin-bottom: 0.6rem; }
+.hdr h1 { font-family: var(--display); font-size: clamp(2rem,7vw,3.2rem); font-weight: 900; line-height: 1; color: #fff; letter-spacing: -1px; }
+.hdr h1 em { font-style: italic; color: var(--violet); }
+.hdr-sub { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; }
+
+/* PANEL */
+.panel { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r); padding: 1.4rem 1.4rem 1.2rem; margin-bottom: 1rem; position: relative; }
+.panel::after { content: ''; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: linear-gradient(90deg,transparent,var(--violet),transparent); opacity: 0.3; }
+.ptitle { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 4px; color: var(--violet); text-transform: uppercase; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+.ptitle::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* FORM */
+.lbl { display: block; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.35rem; }
+input[type=text], select { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: calc(var(--r) - 2px); color: var(--ink); font-family: var(--mono); font-size: 0.88rem; padding: 0.55rem 0.75rem; outline: none; transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; }
+input[type=text]:focus, select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(165,180,252,0.08); }
+select option { background: #0f1018; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.p-wrap { position: relative; }
+.p-tag { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 0.58rem; color: var(--violet); opacity: 0.55; pointer-events: none; }
+.p-wrap input { padding-left: 2rem; }
+
+/* SLIDER */
+.slider-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.slider-lbl { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.slider-num { font-family: var(--display); font-size: 1.4rem; font-weight: 900; color: var(--violet); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 3px; background: var(--border); border-radius: 2px; outline: none; margin-bottom: 1rem; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; background: var(--violet); border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px rgba(165,180,252,0.5); }
+
+/* TOGGLES */
+.toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.tog { display: flex; align-items: flex-start; gap: 0.65rem; background: var(--bg); border: 1px solid var(--border); border-radius: calc(var(--r) - 2px); padding: 0.75rem 0.85rem; cursor: pointer; transition: border-color .2s, background .2s; user-select: none; }
+.tog:hover { border-color: var(--border-hi); }
+.tog.on { border-color: var(--violet); background: var(--violet-glow); }
+.tog input { display: none; }
+.tog-dot { width: 13px; height: 13px; flex-shrink: 0; margin-top: 2px; border: 1.5px solid var(--muted); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+.tog.on .tog-dot { border-color: var(--violet); background: var(--violet); box-shadow: 0 0 6px rgba(165,180,252,0.5); }
+.tog.on .tog-dot::after { content: '✓'; color: #000; font-size: 0.5rem; font-weight: 900; }
+.tog-text { font-family: var(--body); font-size: 0.8rem; color: var(--ink); line-height: 1.4; }
+.tog-text small { display: block; font-family: var(--mono); font-size: 0.6rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* INFO BOX */
+.infobox { font-family: var(--mono); font-size: 0.7rem; line-height: 1.6; border-radius: calc(var(--r) - 2px); padding: 0.65rem 0.9rem; margin-top: 0.65rem; }
+.infobox.blue { color: #93c5fd; background: rgba(147,197,253,0.06); border: 1px solid rgba(147,197,253,0.15); }
+.infobox.amber { color: var(--amber); background: rgba(252,211,77,0.06); border: 1px solid rgba(252,211,77,0.18); }
+
+/* BUTTONS */
+.btn { display: block; width: 100%; padding: 0.85rem 1rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; border: none; border-radius: var(--r); cursor: pointer; transition: all .2s; position: relative; overflow: hidden; }
+.btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent); transition: left .4s; }
+.btn:hover::after { left: 100%; }
+.btn-primary { background: linear-gradient(135deg, #7c6ff7, #5b4de0); color: #fff; box-shadow: 0 4px 24px rgba(124,111,247,0.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,111,247,0.45); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; transform: none; cursor: not-allowed; }
+.btn-outline { background: transparent; color: var(--violet); border: 1px solid var(--border-hi); font-size: 0.65rem; }
+.btn-outline:hover { background: var(--violet-glow); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); font-size: 0.65rem; }
+.btn-ghost:hover { color: var(--red); border-color: rgba(252,165,165,0.3); }
+.btn-row { display: grid; gap: 0.6rem; grid-template-columns: 1fr 1fr; margin-top: 0.65rem; }
+.btn-row3 { display: grid; gap: 0.6rem; grid-template-columns: 1fr 1fr 1fr; margin-top: 0.65rem; }
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp .35s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* REVEAL */
+.turn-block { text-align: center; margin-bottom: 1.5rem; }
+.turn-micro { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 0.35rem; }
+.turn-name { font-family: var(--display); font-size: clamp(1.8rem,6vw,2.8rem); font-weight: 900; color: #fff; line-height: 1; }
+.turn-hint { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); margin-top: 0.35rem; }
+.reveal-tap { border: 1px dashed var(--border-hi); border-radius: var(--r); padding: 1.3rem; text-align: center; cursor: pointer; transition: all .2s; margin-bottom: 1rem; background: var(--s1); }
+.reveal-tap:hover { background: var(--violet-glow); border-style: solid; }
+.reveal-tap-lbl { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 3px; color: var(--violet); text-transform: uppercase; }
+.word-reveal { display: none; }
+.word-reveal.shown { display: block; animation: popIn .3s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+.word-card { border-radius: var(--r); padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden; margin-bottom: 1rem; }
+.word-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.word-card.crew { background: linear-gradient(160deg, rgba(110,231,183,0.09), rgba(110,231,183,0.02)); border: 1px solid rgba(110,231,183,0.28); }
+.word-card.crew::before { background: linear-gradient(90deg,transparent,var(--green),transparent); }
+.word-card.imp { background: linear-gradient(160deg, rgba(252,165,165,0.08), rgba(252,165,165,0.02)); border: 1px solid rgba(252,165,165,0.28); }
+.word-card.imp::before { background: linear-gradient(90deg,transparent,var(--red),transparent); }
+.role-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 50px; margin-bottom: 1rem; }
+.role-tag.crew { background: rgba(110,231,183,0.1); color: var(--green); border: 1px solid rgba(110,231,183,0.25); }
+.role-tag.imp  { background: rgba(252,165,165,0.1); color: var(--red);   border: 1px solid rgba(252,165,165,0.25); }
+.big-word { font-family: var(--display); font-size: clamp(1.6rem,6vw,2.6rem); font-weight: 900; font-style: italic; line-height: 1.15; color: #fff; margin: 0.3rem 0 0.6rem; }
+.word-card.crew .big-word { text-shadow: 0 0 30px rgba(110,231,183,0.3); }
+.word-field-lbl { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+.word-card.imp .big-word { font-style: normal; font-size: 2.5rem; color: var(--muted); }
+.hint-box { display: inline-block; margin-top: 0.7rem; font-family: var(--mono); font-size: 0.68rem; color: var(--amber); line-height: 1.5; background: rgba(252,211,77,0.07); border: 1px solid rgba(252,211,77,0.2); border-radius: calc(var(--r) - 2px); padding: 0.4rem 0.9rem; }
+.prog-wrap { margin: 1rem 0 0.8rem; }
+.prog-bar { height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--violet); border-radius: 1px; transition: width .4s ease; box-shadow: 0 0 6px var(--violet); }
+.prog-lbl { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); text-align: right; margin-top: 0.35rem; letter-spacing: 2px; }
+
+/* CLUE PHASE */
+.clue-turn-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.clue-turn-micro { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.2rem; }
+.clue-turn-name { font-family: var(--display); font-size: 1.6rem; font-weight: 900; font-style: italic; color: #fff; }
+.clue-badge { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 2px; padding: 0.2rem 0.6rem; border-radius: 50px; text-transform: uppercase; }
+.clue-badge.active { background: rgba(165,180,252,0.12); color: var(--violet); border: 1px solid rgba(165,180,252,0.3); }
+.clue-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); animation: slideR .25s ease; }
+@keyframes slideR { from { opacity:0; transform: translateX(-8px); } to { opacity:1; transform:translateX(0); } }
+.clue-player { font-family: var(--body); font-size: 0.88rem; font-weight: 700; flex: 1; }
+.clue-word-chip { font-family: var(--mono); font-size: 0.8rem; color: var(--violet); background: var(--violet-glow); border: 1px solid rgba(165,180,252,0.2); border-radius: 4px; padding: 0.2rem 0.65rem; }
+.clue-input-row { display: flex; gap: 0.6rem; }
+.clue-input-row input { flex: 1; }
+.clue-input-row .btn { width: auto; padding: 0.55rem 1rem; font-size: 0.62rem; }
+
+/* VOTE */
+.vote-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; border: 1px solid var(--border); border-radius: var(--r); cursor: pointer; transition: all .2s; background: var(--s1); }
+.vote-item:hover { border-color: var(--border-hi); background: var(--s2); }
+.vote-item.selected { border-color: var(--red); background: var(--red-glow); }
+.vote-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--s3); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.9rem; font-weight: 900; color: var(--violet); flex-shrink: 0; }
+.vote-name { font-family: var(--body); font-size: 1rem; font-weight: 700; flex: 1; }
+.vote-check { font-size: 1.1rem; opacity: 0; transition: opacity .2s; }
+.vote-item.selected .vote-check { opacity: 1; }
+
+/* RESULTS */
+.reveal-band { text-align: center; padding: 1.2rem; background: var(--s2); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 1rem; }
+.rb-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; }
+.rb-word { font-family: var(--display); font-size: clamp(1.5rem,5vw,2.5rem); font-weight: 900; font-style: italic; color: var(--green); }
+.rb-field { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-top: 0.2rem; }
+.result-row { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; margin-bottom: 0.5rem; border: 1px solid var(--border); border-radius: var(--r); animation: slideR .3s ease; }
+.result-row.crew { border-color: rgba(110,231,183,0.2); background: rgba(110,231,183,0.03); }
+.result-row.imp  { border-color: rgba(252,165,165,0.25); background: rgba(252,165,165,0.05); }
+.res-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.res-avatar.crew { background: rgba(110,231,183,0.12); }
+.res-avatar.imp  { background: rgba(252,165,165,0.12); }
+.res-name { font-family: var(--body); font-size: 1rem; font-weight: 700; flex: 1; }
+.res-badge { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 50px; }
+.res-badge.crew { background: rgba(110,231,183,0.1); color: var(--green); border: 1px solid rgba(110,231,183,0.25); }
+.res-badge.imp  { background: rgba(252,165,165,0.1); color: var(--red);   border: 1px solid rgba(252,165,165,0.25); }
+.vote-verdict-row { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.68rem; margin-bottom: 0.8rem; padding: 0.65rem 0.9rem; border-radius: var(--r); line-height: 1.5; }
+.vote-verdict-row.correct { background: rgba(110,231,183,0.07); color: var(--green); border: 1px solid rgba(110,231,183,0.2); }
+.vote-verdict-row.wrong   { background: rgba(252,165,165,0.07); color: var(--red);   border: 1px solid rgba(252,165,165,0.2); }
+
+/* DISCUSS */
+.discuss-card { text-align: center; padding: 1.8rem; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 1rem; }
+.discuss-card .dc-emoji { font-size: 2.5rem; margin-bottom: 0.6rem; }
+.discuss-card h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 900; font-style: italic; color: #fff; }
+.discuss-card p { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.7; }
+
+/* ROTATION PANEL */
+.rotation-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.rotation-dir {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 3px;
+  text-transform: uppercase; padding: 0.25rem 0.8rem;
+  border-radius: 50px;
+}
+.rotation-dir.cw  { background: rgba(110,231,183,0.1); color: var(--green); border: 1px solid rgba(110,231,183,0.3); }
+.rotation-dir.ccw { background: rgba(252,211,77,0.1);  color: var(--amber); border: 1px solid rgba(252,211,77,0.3); }
+.rotation-arrow { font-size: 1.1rem; }
+
+.rotation-list { list-style: none; }
+.rotation-item {
+  display: flex; align-items: center; gap: 0.85rem;
+  padding: 0.7rem 0.9rem; margin-bottom: 0.4rem;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--s1); transition: all .25s;
+  animation: slideR .25s ease both;
+}
+.rotation-item:hover { border-color: var(--border-hi); background: var(--s2); }
+.rotation-item.first-player {
+  border-color: var(--violet);
+  background: var(--violet-glow);
+  box-shadow: 0 0 16px rgba(165,180,252,0.08);
+}
+.rot-num {
+  font-family: var(--mono); font-size: 0.62rem;
+  color: var(--muted); width: 18px; text-align: center; flex-shrink: 0;
+}
+.rotation-item.first-player .rot-num { color: var(--violet); font-weight: 700; }
+.rot-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--s3); display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 0.8rem; font-weight: 900;
+  color: var(--violet); flex-shrink: 0;
+}
+.rotation-item.first-player .rot-avatar {
+  background: rgba(165,180,252,0.18);
+  box-shadow: 0 0 10px rgba(165,180,252,0.3);
+}
+.rot-name { font-family: var(--body); font-size: 0.95rem; font-weight: 700; flex: 1; }
+.rot-badge {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 2px;
+  text-transform: uppercase; padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+}
+.rot-badge.start { background: rgba(165,180,252,0.12); color: var(--violet); border: 1px solid rgba(165,180,252,0.3); }
+.rot-connector {
+  display: flex; align-items: center; padding: 0 0 0 1.5rem;
+  margin-bottom: 0.25rem; margin-top: -0.15rem;
+}
+.rot-connector-line {
+  width: 1px; height: 14px; background: var(--border); margin-left: 13px;
+}
+.rot-connector-arrow {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted);
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .toggle-grid { grid-template-columns: 1fr; }
+  .btn-row { grid-template-columns: 1fr; }
+  .btn-row3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+<div id="app">
+
+<!-- ══ SETUP ══ -->
+<div id="s-setup" class="screen active">
+  <div class="hdr">
+    <div class="hdr-eye">▸ math party word game</div>
+    <h1><em>∑</em> MATH IMPOSTER</h1>
+    <div class="hdr-sub">one of you doesn't know the word</div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">▸ Players</div>
+    <div class="slider-hdr">
+      <span class="slider-lbl">Number of Players</span>
+      <span class="slider-num" id="pc-val">5</span>
+    </div>
+    <input type="range" id="pc-slider" min="3" max="12" value="5">
+    <div class="grid2" id="player-grid"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">▸ Game Settings</div>
+    <div class="grid2" style="margin-bottom:0.8rem">
+      <div>
+        <span class="lbl">Math Field</span>
+        <select id="field-select" onchange="onFieldChange()">
+          <option value="random">🎲 Random</option>
+          <option value="analysis">Calculus & Analysis</option>
+          <option value="linear_algebra">Linear Algebra</option>
+          <option value="statistics">Statistics</option>
+          <option value="probability">Probability</option>
+          <option value="number_theory">Number Theory</option>
+          <option value="discrete">Discrete Math</option>
+          <option value="geometry">Geometry</option>
+          <option value="diff_eq">Differential Equations</option>
+          <option value="logic">Logic & Proofs</option>
+          <option value="abstract_algebra">Abstract Algebra</option>
+        </select>
+      </div>
+      <div>
+        <span class="lbl">Imposters</span>
+        <select id="imp-count">
+          <option value="1">1 Imposter</option>
+          <option value="2">2 Imposters</option>
+          <option value="3">3 Imposters</option>
+        </select>
+      </div>
+    </div>
+    <div class="infobox blue" id="field-desc"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">▸ Options</div>
+    <div class="toggle-grid" style="margin-bottom:0.9rem">
+      <label class="tog" id="tog-imp-first">
+        <input type="checkbox" id="cb-imp-first">
+        <div class="tog-dot"></div>
+        <span class="tog-text">Imposter can go first
+          <small>Off = imposter never reveals first</small>
+        </span>
+      </label>
+      <label class="tog" id="tog-hint">
+        <input type="checkbox" id="cb-hint">
+        <div class="tog-dot"></div>
+        <span class="tog-text">Hint to imposter
+          <small>Reveals the math field name</small>
+        </span>
+      </label>
+    </div>
+    <span class="lbl" style="margin-bottom:0.5rem">Game Mode After Reveal</span>
+    <div class="toggle-grid">
+      <label class="tog on" id="tog-clue">
+        <input type="radio" name="mode" value="clue" checked>
+        <div class="tog-dot"></div>
+        <span class="tog-text">Clue Mode
+          <small>Each player gives 1 word, then vote</small>
+        </span>
+      </label>
+      <label class="tog" id="tog-free">
+        <input type="radio" name="mode" value="free">
+        <div class="tog-dot"></div>
+        <span class="tog-text">Free Discussion
+          <small>Open debate with turn order, then vote</small>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="startGame()">⚡ START GAME</button>
+</div>
+
+<!-- ══ REVEAL ══ -->
+<div id="s-reveal" class="screen">
+  <div class="hdr">
+    <div class="hdr-eye" id="rev-field-tag"></div>
+    <h1><em>∑</em> REVEAL</h1>
+    <div class="hdr-sub" id="rev-sub"></div>
+  </div>
+  <div class="turn-block">
+    <div class="turn-micro">📍 now looking</div>
+    <div class="turn-name" id="rev-player-name">—</div>
+    <div class="turn-hint">Tap below — keep your card secret from others</div>
+  </div>
+  <div class="reveal-tap" id="rev-tap" onclick="doReveal()">
+    <div class="reveal-tap-lbl" id="rev-tap-lbl">👁 tap to reveal your word</div>
+  </div>
+  <div class="word-reveal" id="word-reveal">
+    <div class="word-card" id="word-card">
+      <div class="role-tag" id="role-tag"></div>
+      <div class="big-word" id="big-word">—</div>
+      <div class="word-field-lbl" id="word-field-lbl"></div>
+      <div class="hint-box" id="hint-box" style="display:none"></div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-lbl" id="prog-lbl">0 / 0</div>
+  </div>
+  <button class="btn btn-primary" onclick="nextReveal()">DONE — NEXT PLAYER →</button>
+  <div class="btn-row" style="margin-top:0.6rem">
+    <button class="btn btn-ghost" onclick="resetGame()">↩ Restart</button>
+  </div>
+</div>
+
+<!-- ══ FREE DISCUSS ══ -->
+<div id="s-discuss" class="screen">
+  <div class="hdr">
+    <div class="hdr-eye">▸ free discussion · follow the order</div>
+    <h1><em>∑</em> DISCUSS</h1>
+  </div>
+
+  <div class="discuss-card">
+    <div class="dc-emoji" id="discuss-dir-emoji">🔄</div>
+    <h3 id="discuss-dir-label">Going Clockwise</h3>
+    <p id="discuss-dir-desc">Start with the highlighted player below.<br>Discuss freely — who's suspiciously vague?<br>Then cast your votes when ready.</p>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">▸ Speaking Order</div>
+    <div class="rotation-header">
+      <div style="font-family:var(--mono);font-size:0.62rem;color:var(--muted);">follow this order around the table</div>
+      <div class="rotation-dir" id="rot-dir-badge">— CW</div>
+    </div>
+    <ul class="rotation-list" id="rotation-list"></ul>
+  </div>
+
+  <button class="btn btn-primary" onclick="goToVote()">🗳️ VOTE NOW</button>
+  <div class="btn-row" style="margin-top:0.65rem">
+    <button class="btn btn-ghost" onclick="resetGame()">↩ Restart</button>
+  </div>
+</div>
+
+<!-- ══ CLUE PHASE ══ -->
+<div id="s-clue" class="screen">
+  <div class="hdr">
+    <div class="hdr-eye">▸ clue phase · one word each</div>
+    <h1><em>∑</em> CLUES</h1>
+  </div>
+  <div class="panel" id="clue-input-panel">
+    <div class="ptitle">▸ Current Turn</div>
+    <div class="clue-turn-header">
+      <div>
+        <div class="clue-turn-micro">giving clue now</div>
+        <div class="clue-turn-name" id="clue-cur-name">—</div>
+      </div>
+      <div class="clue-badge active">active</div>
+    </div>
+    <div class="clue-input-row">
+      <input type="text" id="clue-input" placeholder="One word only…" maxlength="30"
+             onkeydown="if(event.key==='Enter')submitClue()">
+      <button class="btn btn-outline" onclick="submitClue()" style="width:auto;padding:0.55rem 1rem;font-size:0.62rem;">Submit</button>
+    </div>
+  </div>
+  <div class="panel" id="clue-history-panel" style="display:none">
+    <div class="ptitle">▸ Clues So Far</div>
+    <div id="clue-list"></div>
+  </div>
+  <div class="btn-row" style="margin-top:0.65rem">
+    <button class="btn btn-ghost" onclick="resetGame()">↩ Restart</button>
+  </div>
+</div>
+
+<!-- ══ VOTE ══ -->
+<div id="s-vote" class="screen">
+  <div class="hdr">
+    <div class="hdr-eye">▸ voting time</div>
+    <h1><em>∑</em> VOTE</h1>
+    <div class="hdr-sub">who's the imposter?</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">▸ Cast Your Vote</div>
+    <div class="infobox blue" style="margin-bottom:1rem">Select who you think the imposter is, then confirm.</div>
+    <div id="vote-list"></div>
+    <button class="btn btn-primary" id="vote-confirm-btn" onclick="confirmVote()" disabled>🎭 REVEAL RESULTS</button>
+  </div>
+  <div class="btn-row" style="margin-top:0.65rem">
+    <button class="btn btn-ghost" onclick="resetGame()">↩ Restart</button>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div id="s-results" class="screen">
+  <div class="hdr"><h1><em>∑</em> RESULTS</h1></div>
+  <div id="vote-verdict"></div>
+  <div class="reveal-band">
+    <div class="rb-label">The word was</div>
+    <div class="rb-word" id="result-word">—</div>
+    <div class="rb-field" id="result-field">—</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">▸ All Roles</div>
+    <div id="results-list"></div>
+  </div>
+  <div class="btn-row3">
+    <button class="btn btn-primary" onclick="playAgain()">▶ Play Again</button>
+    <button class="btn btn-outline" onclick="newWord()">🎲 New Word</button>
+    <button class="btn btn-ghost" onclick="resetGame()">🏠 Setup</button>
+  </div>
+</div>
+
+</div>
+<script>
+// ══════════════════════════════════
+//  WORD BANKS — Undergrad Level
+// ══════════════════════════════════
+const FIELDS = {
+  analysis: {
+    label: 'Calculus & Analysis',
+    desc: 'Limits, derivatives, integrals, sequences, and series — core undergrad analysis.',
+    words: [
+      'Chain Rule','Product Rule','Quotient Rule','L\'Hôpital\'s Rule',
+      'Integration by Parts','Substitution','Fundamental Theorem of Calculus',
+      'Mean Value Theorem','Intermediate Value Theorem','Rolle\'s Theorem',
+      'Squeeze Theorem','Taylor Series','Maclaurin Series','Power Series',
+      'Radius of Convergence','Convergent Series','Divergent Series',
+      'Comparison Test','Ratio Test','Alternating Series',
+      'Riemann Sum','Improper Integral','Partial Fractions',
+      'Cauchy Sequence','Monotone Sequence','Bounded Sequence',
+      'Limit of a Function','Epsilon-Delta','Continuity','Uniform Continuity'
+    ]
+  },
+  linear_algebra: {
+    label: 'Linear Algebra',
+    desc: 'Vectors, matrices, systems of equations, and linear transformations.',
+    words: [
+      'Matrix Multiplication','Transpose','Determinant','Inverse Matrix',
+      'Gaussian Elimination','Row Echelon Form','Reduced Row Echelon',
+      'Linear Independence','Span','Basis','Dimension','Null Space',
+      'Column Space','Rank','Eigenvalue','Eigenvector','Characteristic Polynomial',
+      'Diagonalization','Dot Product','Cross Product','Orthogonal Vectors',
+      'Projection','Gram-Schmidt','Symmetric Matrix','Identity Matrix',
+      'Singular Matrix','Change of Basis','Linear Transformation','Vector Space','Subspace'
+    ]
+  },
+  statistics: {
+    label: 'Statistics',
+    desc: 'Inference, estimation, hypothesis testing, and data analysis.',
+    words: [
+      'Mean','Median','Mode','Standard Deviation','Variance',
+      'Normal Distribution','Z-Score','Confidence Interval',
+      'Hypothesis Test','p-Value','Null Hypothesis','Alternative Hypothesis',
+      'Type I Error','Type II Error','Significance Level','Power of a Test',
+      't-Test','Chi-Square Test','ANOVA','Regression Line',
+      'Correlation Coefficient','Least Squares','Residual','Outlier',
+      'Sample vs Population','Sampling Distribution','Central Limit Theorem',
+      'Unbiased Estimator','Margin of Error','Degrees of Freedom'
+    ]
+  },
+  probability: {
+    label: 'Probability',
+    desc: 'Probability rules, random variables, and common distributions.',
+    words: [
+      'Sample Space','Event','Complement','Intersection','Union',
+      'Mutually Exclusive','Independent Events','Conditional Probability',
+      'Bayes\' Theorem','Law of Total Probability','Random Variable',
+      'Discrete Distribution','Continuous Distribution','Probability Density Function',
+      'Cumulative Distribution','Expected Value','Variance','Standard Deviation',
+      'Binomial Distribution','Poisson Distribution','Geometric Distribution',
+      'Uniform Distribution','Normal Distribution','Exponential Distribution',
+      'Law of Large Numbers','Central Limit Theorem','Bernoulli Trial',
+      'Permutation','Combination','Counting Principle'
+    ]
+  },
+  number_theory: {
+    label: 'Number Theory',
+    desc: 'Divisibility, primes, modular arithmetic — undergrad number theory.',
+    words: [
+      'Prime Number','Composite Number','Divisibility','GCD','LCM',
+      'Euclidean Algorithm','Prime Factorization','Fundamental Theorem of Arithmetic',
+      'Modular Arithmetic','Congruence','Remainder Theorem','Fermat\'s Little Theorem',
+      'Euler\'s Totient','Relatively Prime','Coprime','Chinese Remainder Theorem',
+      'Modular Inverse','Integer Division','Floor Function','Ceiling Function',
+      'Perfect Number','Twin Primes','Infinite Primes','Proof by Contradiction',
+      'Induction','Bézout\'s Identity','Wilson\'s Theorem','Sieve of Eratosthenes',
+      'Rational vs Irrational','Square Root of 2 is Irrational'
+    ]
+  },
+  discrete: {
+    label: 'Discrete Math',
+    desc: 'Logic, sets, graphs, and combinatorics at the undergrad level.',
+    words: [
+      'Set','Subset','Power Set','Cartesian Product','Union','Intersection',
+      'Complement','Venn Diagram','Function','Injective','Surjective','Bijective',
+      'Equivalence Relation','Partial Order','Pigeonhole Principle',
+      'Inclusion-Exclusion','Permutation','Combination','Pascal\'s Triangle',
+      'Graph','Vertex','Edge','Degree','Path','Cycle','Connected Graph',
+      'Tree','Spanning Tree','Bipartite Graph','Euler Circuit',
+      'Hamiltonian Path','Graph Coloring','Planar Graph','Adjacency Matrix'
+    ]
+  },
+  geometry: {
+    label: 'Geometry',
+    desc: 'Euclidean geometry, vectors in space, and basic coordinate geometry.',
+    words: [
+      'Pythagorean Theorem','Similar Triangles','Congruence','Parallel Lines',
+      'Perpendicular Bisector','Angle Bisector','Inscribed Angle','Circumscribed Circle',
+      'Conic Section','Parabola','Ellipse','Hyperbola','Circle Equation',
+      'Distance Formula','Midpoint Formula','Slope','Slope-Intercept Form',
+      'Point-Slope Form','Line in 3D','Plane Equation','Normal Vector',
+      'Cross Product','Dot Product','Projection','Area of Triangle',
+      'Shoelace Formula','Polar Coordinates','Parametric Equations',
+      'Translation','Rotation','Reflection'
+    ]
+  },
+  diff_eq: {
+    label: 'Differential Equations',
+    desc: 'First and second order ODEs, systems, and classic solution methods.',
+    words: [
+      'Ordinary Differential Equation','Order of ODE','Linear ODE','Nonlinear ODE',
+      'Separable Equation','Integrating Factor','Homogeneous Equation',
+      'Particular Solution','General Solution','Initial Value Problem',
+      'Boundary Value Problem','Characteristic Equation','Auxiliary Equation',
+      'Repeated Roots','Complex Roots','Undetermined Coefficients',
+      'Variation of Parameters','Wronskian','System of ODEs','Phase Plane',
+      'Equilibrium Point','Stability','Laplace Transform','Inverse Laplace',
+      'Step Function','Convolution','Series Solution','Euler\'s Method',
+      'Exact Equation','Bernoulli Equation'
+    ]
+  },
+  logic: {
+    label: 'Logic & Proofs',
+    desc: 'Propositional logic, proof techniques, and set theory basics.',
+    words: [
+      'Proposition','Conjunction','Disjunction','Negation','Implication',
+      'Biconditional','Tautology','Contradiction','Contrapositive',
+      'Converse','Inverse','Modus Ponens','Modus Tollens',
+      'Universal Quantifier','Existential Quantifier','Counterexample',
+      'Proof by Contradiction','Direct Proof','Proof by Contrapositive',
+      'Mathematical Induction','Strong Induction','Base Case','Inductive Step',
+      'Well-Ordering Principle','Vacuous Truth','De Morgan\'s Law',
+      'Predicate Logic','Logical Equivalence','Valid Argument','Syllogism'
+    ]
+  },
+  abstract_algebra: {
+    label: 'Abstract Algebra',
+    desc: 'Groups, rings, and fields at intro undergrad level.',
+    words: [
+      'Group','Abelian Group','Cyclic Group','Subgroup','Coset',
+      'Lagrange\'s Theorem','Normal Subgroup','Quotient Group','Group Homomorphism',
+      'Kernel','Image','Isomorphism','Symmetric Group','Permutation',
+      'Dihedral Group','Ring','Commutative Ring','Field','Integral Domain',
+      'Zero Divisor','Unit','Ideal','Ring Homomorphism','Polynomial Ring',
+      'Irreducible Polynomial','Factor Theorem','Remainder Theorem',
+      'Field Extension','Characteristic of a Field','Cayley\'s Theorem'
+    ]
+  }
+};
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// FLOATERS
+const SYMS = ['∑','∫','√','π','∞','÷','×','≠','≈','∂','Δ','φ','θ','λ','∩','∈','≤','∇','ℝ','∀','∃','⊂'];
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = SYMS[i % SYMS.length];
+  el.style.left = `${Math.random()*100}%`;
+  el.style.animationDuration = `${14 + Math.random()*20}s`;
+  el.style.animationDelay = `${-Math.random()*25}s`;
+  document.getElementById('floaters').appendChild(el);
+}
+
+// ══════════════════════════════════
+//  SETUP UI
+// ══════════════════════════════════
+const pcSlider = document.getElementById('pc-slider');
+const pcValEl = document.getElementById('pc-val');
+
+pcSlider.addEventListener('input', () => {
+  pcValEl.textContent = pcSlider.value;
+  buildGrid(+pcSlider.value);
+  updateImpOpts();
+});
+
+function buildGrid(n) {
+  const grid = document.getElementById('player-grid');
+  const prev = Array.from(grid.querySelectorAll('input')).map(i => i.value);
+  grid.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const w = document.createElement('div'); w.className = 'p-wrap';
+    const tag = document.createElement('span'); tag.className = 'p-tag'; tag.textContent = `P${i+1}`;
+    const inp = document.createElement('input'); inp.type = 'text';
+    inp.placeholder = `Player ${i+1}`; inp.value = prev[i] || `Player ${i+1}`; inp.id = `p${i}`;
+    w.appendChild(tag); w.appendChild(inp); grid.appendChild(w);
+  }
+}
+
+function updateImpOpts() {
+  const n = +pcSlider.value;
+  const max = Math.max(1, Math.floor(n/3));
+  const sel = document.getElementById('imp-count');
+  const cur = +sel.value;
+  sel.innerHTML = '';
+  for (let i = 1; i <= max; i++) {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = `${i} Imposter${i>1?'s':''}`;
+    if (i === cur) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+
+function onFieldChange() {
+  const v = document.getElementById('field-select').value;
+  document.getElementById('field-desc').textContent =
+    v === 'random' ? '▸ A random math field will be chosen each round.' : '▸ ' + FIELDS[v].desc;
+}
+
+// toggles
+document.querySelectorAll('.tog').forEach(tog => {
+  const inp = tog.querySelector('input');
+  tog.addEventListener('click', () => {
+    if (inp.type === 'checkbox') {
+      inp.checked = !inp.checked;
+      tog.classList.toggle('on', inp.checked);
+    } else {
+      document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => r.closest('.tog').classList.remove('on'));
+      inp.checked = true;
+      tog.classList.add('on');
+    }
+  });
+});
+
+buildGrid(5); updateImpOpts(); onFieldChange();
+
+// ══════════════════════════════════
+//  GAME STATE
+// ══════════════════════════════════
+let G = {};
+
+function startGame() {
+  const n = +pcSlider.value;
+  const names = [];
+  for (let i = 0; i < n; i++) {
+    const v = (document.getElementById(`p${i}`)?.value || '').trim() || `Player ${i+1}`;
+    names.push(v);
+  }
+  if (new Set(names).size !== names.length) { alert('Player names must be unique!'); return; }
+
+  let fk = document.getElementById('field-select').value;
+  if (fk === 'random') fk = pick(Object.keys(FIELDS));
+  const field = FIELDS[fk];
+  const word = pick(field.words);
+  const numImp = +document.getElementById('imp-count').value;
+  const impFirst = document.getElementById('cb-imp-first').checked;
+  const giveHint = document.getElementById('cb-hint').checked;
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+
+  const shuffled = [...names].sort(() => Math.random() - 0.5);
+  const impSet = new Set(shuffled.slice(0, numImp));
+  const roles = {};
+  shuffled.forEach(p => roles[p] = impSet.has(p) ? 'imp' : 'crew');
+
+  let order = [...shuffled];
+  if (!impFirst) {
+    let t = 0;
+    while (roles[order[0]] === 'imp' && t < 300) { order.sort(() => Math.random() - 0.5); t++; }
+  }
+
+  // Randomly pick rotation direction for discussion
+  const rotation = Math.random() < 0.5 ? 'cw' : 'ccw';
+
+  G = { names, fk, field, word, numImp, impFirst, giveHint, mode, roles, order, idx: 0, votedOn: null, rotation };
+  document.getElementById('clue-list').innerHTML = '';
+  document.getElementById('clue-history-panel').style.display = 'none';
+  showScreen('reveal');
+  renderRevealTurn();
+}
+
+// ══════════════════════════════════
+//  REVEAL PHASE
+// ══════════════════════════════════
+let revOpen = false;
+
+function renderRevealTurn() {
+  revOpen = false;
+  document.getElementById('word-reveal').classList.remove('shown');
+  document.getElementById('rev-tap-lbl').textContent = '👁 tap to reveal your word';
+
+  document.getElementById('rev-field-tag').textContent = `▸ field: ${G.field.label}`;
+  document.getElementById('rev-sub').textContent = `${G.order.length} players · ${G.numImp} imposter${G.numImp>1?'s':''}`;
+  document.getElementById('rev-player-name').textContent = G.order[G.idx];
+
+  const pct = Math.round((G.idx / G.order.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-lbl').textContent = `${G.idx} / ${G.order.length} revealed`;
+}
+
+function doReveal() {
+  if (revOpen) return;
+  const player = G.order[G.idx];
+  const isImp = G.roles[player] === 'imp';
+
+  document.getElementById('word-card').className = 'word-card ' + (isImp ? 'imp' : 'crew');
+  const rt = document.getElementById('role-tag');
+  rt.className = 'role-tag ' + (isImp ? 'imp' : 'crew');
+  rt.textContent = isImp ? '🔴 IMPOSTER' : '🟢 CREWMATE';
+
+  const bw = document.getElementById('big-word');
+  if (isImp) {
+    bw.textContent = '???';
+    document.getElementById('word-field-lbl').textContent = 'you have no idea — blend in!';
+  } else {
+    bw.textContent = G.word;
+    document.getElementById('word-field-lbl').textContent = `field: ${G.field.label}`;
+  }
+
+  const hb = document.getElementById('hint-box');
+  if (isImp && G.giveHint) {
+    hb.textContent = `Hint: the field is "${G.field.label}"`;
+    hb.style.display = 'inline-block';
+  } else {
+    hb.style.display = 'none';
+  }
+
+  document.getElementById('word-reveal').classList.add('shown');
+  document.getElementById('rev-tap-lbl').textContent = '✓ word shown above';
+  revOpen = true;
+}
+
+function nextReveal() {
+  G.idx++;
+  if (G.idx >= G.order.length) {
+    G.mode === 'clue' ? goCluePhase() : goDiscuss();
+  } else {
+    renderRevealTurn();
+  }
+}
+
+// ══════════════════════════════════
+//  CLUE PHASE
+// ══════════════════════════════════
+let clueIdx = 0;
+
+function goCluePhase() {
+  clueIdx = 0;
+  showScreen('clue');
+  document.getElementById('clue-input-panel').style.display = 'block';
+  renderClueTurn();
+}
+
+function renderClueTurn() {
+  document.getElementById('clue-cur-name').textContent = G.order[clueIdx];
+  document.getElementById('clue-input').value = '';
+  setTimeout(() => document.getElementById('clue-input').focus(), 100);
+}
+
+function submitClue() {
+  const val = document.getElementById('clue-input').value.trim();
+  if (!val) return;
+  const player = G.order[clueIdx];
+
+  const hp = document.getElementById('clue-history-panel');
+  hp.style.display = 'block';
+  const item = document.createElement('div');
+  item.className = 'clue-item';
+  item.innerHTML = `<span class="clue-player">${player}</span><span class="clue-word-chip">${val}</span>`;
+  document.getElementById('clue-list').appendChild(item);
+
+  clueIdx++;
+  if (clueIdx >= G.order.length) {
+    document.getElementById('clue-input-panel').style.display = 'none';
+    setTimeout(() => goToVote(), 350);
+  } else {
+    renderClueTurn();
+  }
+}
+
+// ══════════════════════════════════
+//  FREE DISCUSS — with rotation
+// ══════════════════════════════════
+function goDiscuss() {
+  showScreen('discuss');
+
+  const isCW = G.rotation === 'cw';
+  const dirEmoji = isCW ? '🔃' : '🔄';
+  const dirLabel = isCW ? 'Going Clockwise →' : '← Going Anticlockwise';
+  const dirDesc = isCW
+    ? `Start with the highlighted player below.<br>Pass the turn to the right (clockwise).<br>Debate freely — then vote when everyone has spoken.`
+    : `Start with the highlighted player below.<br>Pass the turn to the left (anticlockwise).<br>Debate freely — then vote when everyone has spoken.`;
+
+  document.getElementById('discuss-dir-emoji').textContent = dirEmoji;
+  document.getElementById('discuss-dir-label').textContent = dirLabel;
+  document.getElementById('discuss-dir-desc').innerHTML = dirDesc;
+
+  const badge = document.getElementById('rot-dir-badge');
+  badge.className = 'rotation-dir ' + (isCW ? 'cw' : 'ccw');
+  badge.innerHTML = isCW ? '↻ Clockwise' : '↺ Anticlockwise';
+
+  // Build rotation order — start from a random position in the reveal order
+  // If rotation is CCW, reverse the display order
+  let rotOrder = [...G.order];
+  if (!isCW) rotOrder = [...rotOrder].reverse();
+
+  const listEl = document.getElementById('rotation-list');
+  listEl.innerHTML = '';
+
+  rotOrder.forEach((player, i) => {
+    const initials = player.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    const isFirst = i === 0;
+    const li = document.createElement('li');
+    li.className = 'rotation-item' + (isFirst ? ' first-player' : '');
+    li.style.animationDelay = (i * 0.06) + 's';
+    li.innerHTML = `
+      <span class="rot-num">${i + 1}</span>
+      <div class="rot-avatar">${initials}</div>
+      <span class="rot-name">${player}</span>
+      ${isFirst ? '<span class="rot-badge start">STARTS</span>' : ''}
+    `;
+    listEl.appendChild(li);
+
+    // Add connector arrow between items (not after last)
+    if (i < rotOrder.length - 1) {
+      const connector = document.createElement('div');
+      connector.className = 'rot-connector';
+      connector.innerHTML = `<div class="rot-connector-line"></div>`;
+      listEl.appendChild(connector);
+    }
+  });
+}
+
+// ══════════════════════════════════
+//  VOTE
+// ══════════════════════════════════
+let selectedVote = null;
+
+function goToVote() {
+  selectedVote = null;
+  showScreen('vote');
+  const list = document.getElementById('vote-list');
+  list.innerHTML = '';
+  document.getElementById('vote-confirm-btn').disabled = true;
+
+  G.order.forEach(player => {
+    const item = document.createElement('div');
+    item.className = 'vote-item';
+    const initials = player.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    item.innerHTML = `<div class="vote-avatar">${initials}</div><span class="vote-name">${player}</span><span class="vote-check">☠️</span>`;
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.vote-item').forEach(v => v.classList.remove('selected'));
+      item.classList.add('selected');
+      selectedVote = player;
+      document.getElementById('vote-confirm-btn').disabled = false;
+    });
+    list.appendChild(item);
+  });
+}
+
+function confirmVote() {
+  if (!selectedVote) return;
+  G.votedOn = selectedVote;
+  showResults();
+}
+
+// ══════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════
+function showResults() {
+  showScreen('results');
+  document.getElementById('result-word').textContent = G.word;
+  document.getElementById('result-field').textContent = G.field.label;
+
+  const isImposter = G.roles[G.votedOn] === 'imp';
+  document.getElementById('vote-verdict').innerHTML = G.votedOn
+    ? `<div class="vote-verdict-row ${isImposter ? 'correct' : 'wrong'}">${isImposter ? '✅ You caught the imposter!' : `❌ ${G.votedOn} was innocent. The imposter escaped!`}</div>`
+    : '';
+
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+  G.order.forEach((p, i) => {
+    const role = G.roles[p];
+    const row = document.createElement('div');
+    row.className = `result-row ${role}`;
+    row.style.animationDelay = (i*0.07)+'s';
+    const voted = p === G.votedOn ? ' <span style="font-size:.85rem">☠️</span>' : '';
+    row.innerHTML = `<div class="res-avatar ${role}">${role==='imp'?'🔴':'🟢'}</div><div class="res-name">${p}${voted}</div><div class="res-badge ${role}">${role==='imp'?'imposter':'crewmate'}</div>`;
+    list.appendChild(row);
+  });
+}
+
+function playAgain() {
+  const { names, fk, numImp, impFirst, giveHint, mode } = G;
+  const field = FIELDS[fk];
+  const word = pick(field.words);
+  const shuffled = [...names].sort(() => Math.random() - 0.5);
+  const impSet = new Set(shuffled.slice(0, numImp));
+  const roles = {};
+  shuffled.forEach(p => roles[p] = impSet.has(p) ? 'imp' : 'crew');
+  let order = [...shuffled];
+  if (!impFirst) { let t=0; while(roles[order[0]]==='imp'&&t<300){order.sort(()=>Math.random()-.5);t++;} }
+  const rotation = Math.random() < 0.5 ? 'cw' : 'ccw';
+  G = { ...G, field, word, roles, order, idx: 0, votedOn: null, rotation };
+  document.getElementById('clue-list').innerHTML = '';
+  document.getElementById('clue-history-panel').style.display = 'none';
+  showScreen('reveal');
+  renderRevealTurn();
+}
+
+function newWord() {
+  const keys = Object.keys(FIELDS).filter(k => k !== G.fk);
+  G.fk = pick(keys); G.field = FIELDS[G.fk];
+  playAgain();
+}
+
+function resetGame() { showScreen('setup'); }
+
+// ══════════════════════════════════
+//  SCREEN SWITCH
+// ══════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
